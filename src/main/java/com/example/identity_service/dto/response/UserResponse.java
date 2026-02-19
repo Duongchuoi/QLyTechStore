@@ -17,7 +17,7 @@ import lombok.experimental.FieldDefaults;
 public class UserResponse {
     String id;
     String username;
-    String fullName;
+    String fullname;
     String email;
     String phone;
     LocalDate dob;

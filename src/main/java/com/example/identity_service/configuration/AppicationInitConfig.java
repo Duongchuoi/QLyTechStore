@@ -35,7 +35,7 @@ public class AppicationInitConfig {
             havingValue = "com.mysql.cj.jdbc.Driver")
     ApplicationRunner applicationRunner(UserRepository userRepository) {
         return args -> {
-            if (userRepository.findByUsername("admin").isEmpty()) {
+            if (userRepository.findByUsernameWithRoles("admin").isEmpty()) {
                 HashSet<Role> roles = new HashSet<>();
                 roleRepository.findById(PredefinedRole.ADMIN_ROLE).ifPresent(roles::add);
                 User user = User.builder()

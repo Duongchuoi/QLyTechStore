@@ -11,6 +11,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public class CategoryController {
     CategoryService categoryService;
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<CategoryResponse> create(@RequestBody CategoryRequest request) {
         return ApiResponse.<CategoryResponse>builder()
                 .Result(categoryService.create(request))
@@ -37,7 +39,17 @@ public class CategoryController {
                 .build();
     }
 
+    @PutMapping("/{category}")
+    @PreAuthorize("hasRole('ADMIN')")
+    ApiResponse<CategoryResponse> update(@PathVariable("category") String category,
+                                         @RequestBody CategoryRequest request) {
+        return ApiResponse.<CategoryResponse>builder()
+                .Result(categoryService.update(category, request))
+                .build();
+    }
+
     @DeleteMapping("/{category}")
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<Void> delete(@PathVariable("category") String permission) {
         categoryService.delete(permission);
         return ApiResponse.<Void>builder().build();

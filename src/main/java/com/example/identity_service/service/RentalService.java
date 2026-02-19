@@ -14,13 +14,15 @@ import jakarta.transaction.Transactional;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -33,7 +35,7 @@ public class RentalService {
     @Transactional
     public void rentAllBooksInCart() {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByUsernameWithRoles(username)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTED));
 
         List<Cart> cartItems = cartRepository.findByUserId(user.getId());
@@ -63,13 +65,73 @@ public class RentalService {
                     .rentalDate(LocalDate.now())
                     .dueDate(LocalDate.now().plusDays(14)) // 14 ngày thuê
                     .build();
+            log.info("User {} rentals book: {}",user.getId(), book.getTitle());
             rentals.add(rental);
         }
 
         // Lưu danh sách thuê
+
         rentalRepository.saveAll(rentals);
 
         // Xóa giỏ hàng sau khi thuê
         cartRepository.deleteByUserId(user.getId());
+    }
+
+
+    public List<Rental> getAllRentals() {
+        try {
+            return rentalRepository.findAllWithUsersAndBooks();
+        } catch (Exception e) {
+            throw new AppException(ErrorCode.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    public List<Rental> getCurrentUserRentals() {
+        try {
+            String username = SecurityContextHolder.getContext().getAuthentication().getName();
+            User user = userRepository.findByUsernameWithRoles(username)
+                    .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTED));
+
+            return rentalRepository.findByUserId(user.getId());
+        } catch (Exception e) {
+            throw new AppException(ErrorCode.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    public Map<String, List<Map<String, Object>>> getMostRentedBooksByCategory() {
+        List<Object[]> results = rentalRepository.findMostRentedBooksByCategory();
+        Map<String, List<Map<String, Object>>> categorizedBooks = new LinkedHashMap<>();
+
+        for (Object[] row : results) {
+            String categoryName = (String) row[0];
+            Book book = (Book) row[1];
+            Long totalRented = (Long) row[2];
+
+            // Định dạng dữ liệu sách
+            Map<String, Object> bookData = new HashMap<>();
+            bookData.put("bookId", book.getId());
+            bookData.put("title", book.getTitle());
+            bookData.put("totalRented", totalRented);
+
+            // Nhóm sách theo thể loại
+            categorizedBooks.putIfAbsent(categoryName, new ArrayList<>());
+            categorizedBooks.get(categoryName).add(bookData);
+        }
+
+        return categorizedBooks;
+    }
+
+
+    @Transactional
+    public void markAsReturned(String rentalId) {
+        Rental rental = rentalRepository.findByIdWithUsersAndBooks(rentalId)
+                .orElseThrow(() -> new AppException(ErrorCode.RENTAL_NOT_FOUND));
+
+        if (rental.isReturned()) {
+            throw new AppException(ErrorCode.RENTAL_ALREADY_RETURNED);
+        }
+
+        rental.setReturned(true);
+        rentalRepository.save(rental);
     }
 }

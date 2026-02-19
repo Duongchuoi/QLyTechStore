@@ -1,10 +1,8 @@
 package com.example.identity_service.mapper;
 
 import com.example.identity_service.dto.request.BookRequest;
-import com.example.identity_service.dto.request.BookUpdateRequest;
 import com.example.identity_service.dto.response.BookResponse;
 import com.example.identity_service.entity.Book;
-import com.example.identity_service.entity.User;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -15,8 +13,9 @@ public interface BookMapper {
     @Mapping(target = "categories", ignore = true)
     Book toBook(BookRequest request);
 
-    BookResponse toBookResponse(Book Book);
+    BookResponse toBookResponse(Book book);
 
     @Mapping(target = "image", ignore = true)
-    void updateBook(@MappingTarget Book book, BookUpdateRequest request);
+    @Mapping(target = "categories", ignore = true)
+    void updateBook(@MappingTarget Book book, BookRequest request);
 }

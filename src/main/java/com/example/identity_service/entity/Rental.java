@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Entity
-public class Rental {
+public class Rental extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     String id;
@@ -29,5 +29,6 @@ public class Rental {
     int quantity;
     LocalDate rentalDate; // Ngày thuê
     LocalDate dueDate; // Ngày phải trả
+    boolean returned;
 }
 

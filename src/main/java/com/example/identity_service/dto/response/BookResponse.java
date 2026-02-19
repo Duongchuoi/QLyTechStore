@@ -11,6 +11,7 @@ import java.util.Set;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BookResponse {
+    String id;
     String title;
     String author;
     Integer stock_quantity;

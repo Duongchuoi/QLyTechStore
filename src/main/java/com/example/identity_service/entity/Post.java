@@ -14,12 +14,12 @@ import java.util.Set;
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Entity
-public class Post {
+public class Post extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     String id;
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "book_id", nullable = false)
     Book book;
 
@@ -27,14 +27,16 @@ public class Post {
     @Column(columnDefinition = "LONGTEXT")
     String content;
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "user_id", nullable = false)
     User user;
 
-    @OneToMany
+    @OneToMany()
     List<Comment> comments;
 
-    public Post(String content) {
-        this.content = content;
-    }
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<Like> likes;
+
+    @Column(nullable = false)
+    int likeCount = 0; // Số lượt like mặc định là 0
 }

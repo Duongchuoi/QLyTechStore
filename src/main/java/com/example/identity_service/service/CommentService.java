@@ -1,11 +1,13 @@
 package com.example.identity_service.service;
 
+import com.example.identity_service.dto.request.CommentRequest;
+import com.example.identity_service.dto.response.CommentResponse;
 import com.example.identity_service.entity.Comment;
 import com.example.identity_service.entity.Post;
 import com.example.identity_service.entity.User;
 import com.example.identity_service.exception.AppException;
 import com.example.identity_service.exception.ErrorCode;
-import com.example.identity_service.respository.BookRepository;
+import com.example.identity_service.mapper.CommentMapper;
 import com.example.identity_service.respository.CommentRepository;
 import com.example.identity_service.respository.PostRepository;
 import com.example.identity_service.respository.UserRepository;
@@ -29,42 +31,44 @@ public class CommentService {
     PostRepository postRepository;
     CommentRepository commentRepository;
     UserRepository userRepository;
+    CommentMapper commentMapper;
 
 
-    @PreAuthorize("hasAuthority('USER_APPROVECOMMENT')")
-    public Comment addComment(String postId, Comment comment) {
+
+    public CommentResponse addComment(String postId, CommentRequest request) {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
 
         // Lấy user từ token
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByUsernameWithRoles(username)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_EXISTED));
 
         // Lấy post từ ID
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new AppException(ErrorCode.POST_NOT_FOUND));
-
-        // Thiết lập thông tin comment
-        comment.setPost(post);
-        comment.setUser(user);
-
         try {
-            return commentRepository.save(comment);
+            // Thiết lập thông tin comment
+            Comment comment = commentMapper.toComment(request);
+            comment.setPost(post);
+            comment.setUser(user);
+            comment = commentRepository.save(comment);
+            return commentMapper.toCommentResponse(comment);
         } catch (DataIntegrityViolationException e) {
             throw new AppException(ErrorCode.COMMENT_SAVE_FAILED);
         }
     }
 
-    public List<Comment> getAllCommentsByPost(String postId) {
+    public List<CommentResponse> getAllCommentsByPost(String postId) {
         if (!postRepository.existsById(postId)) {
             throw new AppException(ErrorCode.POST_NOT_FOUND);
         }
-        return commentRepository.findByPostId(postId);
+        return commentRepository.findByPostId(postId).stream()
+                .map(commentMapper::toCommentResponse).toList();
     }
 
-    @PreAuthorize("hasAuthority('USER_APPROVECOMMENT')")
-    public Comment updateComment(String commentId, Comment updatedComment) {
+
+    public CommentResponse updateComment(String commentId, CommentRequest request) {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        Comment comment = commentRepository.findById(commentId)
+        Comment comment = commentRepository.findByIdWithJoin(commentId)
                 .orElseThrow(() -> new AppException(ErrorCode.COMMENT_NOT_FOUND));
 
         // Chỉ cho phép người đăng bình luận chỉnh sửa
@@ -73,17 +77,18 @@ public class CommentService {
         }
 
         try {
-            comment.setContent(updatedComment.getContent());
-            return commentRepository.save(comment);
+            comment.setContent(request.getContent());
+            comment = commentRepository.save(comment);
+            return commentMapper.toCommentResponse(comment);
         } catch (DataIntegrityViolationException e) {
             throw new AppException(ErrorCode.COMMENT_UPDATE_FAILED);
         }
     }
 
-    @PreAuthorize("hasAuthority('USER_APPROVECOMMENT') or hasAuthority('mod_deletecomment')")
+
     public void deleteComment(String commentId) {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        Comment comment = commentRepository.findById(commentId)
+        Comment comment = commentRepository.findByIdWithJoin(commentId)
                 .orElseThrow(() -> new AppException(ErrorCode.COMMENT_NOT_FOUND));
 
         // Chỉ cho phép người đăng hoặc mod xóa bình luận
@@ -94,7 +99,8 @@ public class CommentService {
         }
 
         try {
-            commentRepository.delete(comment);
+            comment.setDeleted(true);
+            commentRepository.save(comment);
         } catch (Exception e) {
             throw new AppException(ErrorCode.COMMENT_DELETION_FAILED);
         }

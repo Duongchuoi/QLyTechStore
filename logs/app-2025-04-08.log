@@ -1,0 +1,206 @@
+2025-04-08 08:44:38 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-04-08 08:44:38 [main] INFO  c.e.i.IdentityServiceApplication - Starting IdentityServiceApplication using Java 23.0.2 with PID 41496 (C:\Code\Java\identity_service\target\classes started by Duong in C:\Code\Java\identity_service)
+2025-04-08 08:44:38 [main] INFO  c.e.i.IdentityServiceApplication - The following 1 profile is active: "prod"
+2025-04-08 08:44:39 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-04-08 08:44:39 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 78 ms. Found 12 JPA repository interfaces.
+2025-04-08 08:44:39 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-04-08 08:44:39 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-04-08 08:44:39 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-04-08 08:44:39 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2025-04-08 08:44:39 [main] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring embedded WebApplicationContext
+2025-04-08 08:44:39 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1728 ms
+2025-04-08 08:44:40 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-04-08 08:44:40 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-04-08 08:44:40 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-04-08 08:44:40 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-04-08 08:44:40 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-04-08 08:44:40 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@362be0cd
+2025-04-08 08:44:40 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-04-08 08:44:42 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-04-08 08:44:42 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 08:44:42 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-04-08 08:44:43 [main] INFO  c.e.i.service.RoleMappingService - /users=ROLE_CREATE_BOOK
+2025-04-08 08:44:43 [main] INFO  c.e.i.service.RoleMappingService - /api/v1/library/book/delete=ROLE_DELETE_BOOK
+2025-04-08 08:44:43 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-04-08 08:44:44 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@62b903ae, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@60cfa399, org.springframework.security.web.context.SecurityContextHolderFilter@2fdbd353, org.springframework.security.web.header.HeaderWriterFilter@77422a9f, org.springframework.web.filter.CorsFilter@2e03b52f, org.springframework.security.web.authentication.logout.LogoutFilter@28728558, org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter@2fe26f79, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@20ff27a4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3d7fc4b3, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5c6a915e, org.springframework.security.web.access.ExceptionTranslationFilter@5ad98e6f, org.springframework.security.web.access.intercept.AuthorizationFilter@52ac4878]
+2025-04-08 08:44:44 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-04-08 08:44:44 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/identity_service'
+2025-04-08 08:44:44 [main] INFO  c.e.i.IdentityServiceApplication - Started IdentityServiceApplication in 7.817 seconds (process running for 8.967)
+2025-04-08 08:45:08 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-04-08 08:45:08 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-04-08 08:45:08 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-04-08 09:50:52 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 09:50:52 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-04-08 09:50:52 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-04-08 09:50:56 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-04-08 09:50:56 [main] INFO  c.e.i.IdentityServiceApplication - Starting IdentityServiceApplication using Java 23.0.2 with PID 17172 (C:\Code\Java\identity_service\target\classes started by Duong in C:\Code\Java\identity_service)
+2025-04-08 09:50:56 [main] INFO  c.e.i.IdentityServiceApplication - The following 1 profile is active: "prod"
+2025-04-08 09:50:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-04-08 09:50:57 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 75 ms. Found 12 JPA repository interfaces.
+2025-04-08 09:50:57 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-04-08 09:50:57 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-04-08 09:50:57 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-04-08 09:50:57 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2025-04-08 09:50:57 [main] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring embedded WebApplicationContext
+2025-04-08 09:50:57 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1390 ms
+2025-04-08 09:50:58 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-04-08 09:50:58 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-04-08 09:50:58 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-04-08 09:50:58 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-04-08 09:50:58 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-04-08 09:50:58 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4b8a0d03
+2025-04-08 09:50:58 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-04-08 09:51:00 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-04-08 09:51:00 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 09:51:00 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-04-08 09:51:01 [main] INFO  c.e.i.service.RoleMappingService - /users=ROLE_CREATE_BOOK
+2025-04-08 09:51:01 [main] INFO  c.e.i.service.RoleMappingService - /api/v1/library/book/delete=ROLE_DELETE_BOOK
+2025-04-08 09:51:01 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-04-08 09:51:01 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4ab0ebf0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@288be91b, org.springframework.security.web.context.SecurityContextHolderFilter@152a41ab, org.springframework.security.web.header.HeaderWriterFilter@338f9bb5, org.springframework.web.filter.CorsFilter@7ca46aaf, org.springframework.security.web.authentication.logout.LogoutFilter@ab118b8, org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter@7ed0020a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3f4b52fa, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3468faa5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@56357e52, org.springframework.security.web.access.ExceptionTranslationFilter@2a7c82e, org.springframework.security.web.access.intercept.AuthorizationFilter@4ed74b13]
+2025-04-08 09:51:02 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-04-08 09:51:02 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/identity_service'
+2025-04-08 09:51:02 [main] INFO  c.e.i.IdentityServiceApplication - Started IdentityServiceApplication in 6.219 seconds (process running for 6.964)
+2025-04-08 09:51:06 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-04-08 09:51:06 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-04-08 09:51:06 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-04-08 10:04:31 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:04:31 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-04-08 10:04:31 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-04-08 10:04:35 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-04-08 10:04:35 [main] INFO  c.e.i.IdentityServiceApplication - Starting IdentityServiceApplication using Java 23.0.2 with PID 35008 (C:\Code\Java\identity_service\target\classes started by Duong in C:\Code\Java\identity_service)
+2025-04-08 10:04:35 [main] INFO  c.e.i.IdentityServiceApplication - The following 1 profile is active: "prod"
+2025-04-08 10:04:36 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-04-08 10:04:36 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 75 ms. Found 12 JPA repository interfaces.
+2025-04-08 10:04:37 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-04-08 10:04:37 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:04:37 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-04-08 10:04:37 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2025-04-08 10:04:37 [main] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring embedded WebApplicationContext
+2025-04-08 10:04:37 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1371 ms
+2025-04-08 10:04:37 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-04-08 10:04:37 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-04-08 10:04:37 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-04-08 10:04:37 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-04-08 10:04:37 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-04-08 10:04:37 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3359c3f6
+2025-04-08 10:04:37 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-04-08 10:04:39 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-04-08 10:04:39 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:04:39 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-04-08 10:04:40 [main] INFO  c.e.i.service.RoleMappingService - /users=ROLE_CREATE_BOOK
+2025-04-08 10:04:40 [main] INFO  c.e.i.service.RoleMappingService - /api/v1/library/book/delete=ROLE_DELETE_BOOK
+2025-04-08 10:04:40 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-04-08 10:04:40 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@12bff19d, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1f5797d5, org.springframework.security.web.context.SecurityContextHolderFilter@37736bf1, org.springframework.security.web.header.HeaderWriterFilter@6066cf5, org.springframework.web.filter.CorsFilter@3d36204f, org.springframework.security.web.authentication.logout.LogoutFilter@4758158f, org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter@79205848, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@22128b73, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@338f9bb5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@64ce7e6f, org.springframework.security.web.access.ExceptionTranslationFilter@31ebc5fa, org.springframework.security.web.access.intercept.AuthorizationFilter@11069bdd]
+2025-04-08 10:04:41 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:04:41 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/identity_service'
+2025-04-08 10:04:41 [main] INFO  c.e.i.IdentityServiceApplication - Started IdentityServiceApplication in 5.981 seconds (process running for 6.673)
+2025-04-08 10:04:43 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-04-08 10:04:43 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-04-08 10:04:43 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-04-08 10:11:06 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:11:06 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-04-08 10:11:06 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-04-08 10:11:10 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-04-08 10:11:10 [main] INFO  c.e.i.IdentityServiceApplication - Starting IdentityServiceApplication using Java 23.0.2 with PID 48144 (C:\Code\Java\identity_service\target\classes started by Duong in C:\Code\Java\identity_service)
+2025-04-08 10:11:10 [main] INFO  c.e.i.IdentityServiceApplication - The following 1 profile is active: "prod"
+2025-04-08 10:11:11 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-04-08 10:11:11 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 77 ms. Found 12 JPA repository interfaces.
+2025-04-08 10:11:11 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-04-08 10:11:11 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:11:11 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-04-08 10:11:11 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2025-04-08 10:11:11 [main] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring embedded WebApplicationContext
+2025-04-08 10:11:11 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1346 ms
+2025-04-08 10:11:11 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-04-08 10:11:12 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-04-08 10:11:12 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-04-08 10:11:12 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-04-08 10:11:12 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-04-08 10:11:12 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@45b27ad3
+2025-04-08 10:11:12 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-04-08 10:11:13 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-04-08 10:11:13 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:11:14 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-04-08 10:11:15 [main] INFO  c.e.i.service.RoleMappingService - /users=ROLE_CREATE_BOOK
+2025-04-08 10:11:15 [main] INFO  c.e.i.service.RoleMappingService - /api/v1/library/book/delete=ROLE_DELETE_BOOK
+2025-04-08 10:11:15 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-04-08 10:11:15 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7ed0020a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5d1acb3a, org.springframework.security.web.context.SecurityContextHolderFilter@1f0f52d6, org.springframework.security.web.header.HeaderWriterFilter@2a7c82e, org.springframework.web.filter.CorsFilter@20c4be8d, org.springframework.security.web.authentication.logout.LogoutFilter@17c533f3, org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter@64ce7e6f, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@152a41ab, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@5a372288, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4ab0ebf0, org.springframework.security.web.access.ExceptionTranslationFilter@5248688c, org.springframework.security.web.access.intercept.AuthorizationFilter@7917317d]
+2025-04-08 10:11:15 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:11:15 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/identity_service'
+2025-04-08 10:11:15 [main] INFO  c.e.i.IdentityServiceApplication - Started IdentityServiceApplication in 5.843 seconds (process running for 6.493)
+2025-04-08 10:11:19 [http-nio-8080-exec-2] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-04-08 10:11:19 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-04-08 10:11:19 [http-nio-8080-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-04-08 10:13:24 [http-nio-8080-exec-8] INFO  c.e.i.controller.BookController - Get Book by id: NaN
+2025-04-08 10:13:24 [http-nio-8080-exec-1] INFO  c.e.i.controller.BookController - Get Book by id: NaN
+2025-04-08 10:18:01 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:18:01 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-04-08 10:18:01 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-04-08 10:18:03 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-04-08 10:18:03 [main] INFO  c.e.i.IdentityServiceApplication - Starting IdentityServiceApplication using Java 23.0.2 with PID 32372 (C:\Code\Java\identity_service\target\classes started by Duong in C:\Code\Java\identity_service)
+2025-04-08 10:18:03 [main] INFO  c.e.i.IdentityServiceApplication - The following 1 profile is active: "prod"
+2025-04-08 10:18:04 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-04-08 10:18:04 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 73 ms. Found 12 JPA repository interfaces.
+2025-04-08 10:18:05 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-04-08 10:18:05 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:18:05 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-04-08 10:18:05 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2025-04-08 10:18:05 [main] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring embedded WebApplicationContext
+2025-04-08 10:18:05 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1390 ms
+2025-04-08 10:18:05 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-04-08 10:18:05 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-04-08 10:18:05 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-04-08 10:18:05 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-04-08 10:18:05 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-04-08 10:18:06 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@422ba9b7
+2025-04-08 10:18:06 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-04-08 10:18:07 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-04-08 10:18:07 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:18:07 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-04-08 10:18:08 [main] INFO  c.e.i.service.RoleMappingService - /users=ROLE_CREATE_BOOK
+2025-04-08 10:18:08 [main] INFO  c.e.i.service.RoleMappingService - /api/v1/library/book/delete=ROLE_DELETE_BOOK
+2025-04-08 10:18:08 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-04-08 10:18:09 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5d1acb3a, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4ab0ebf0, org.springframework.security.web.context.SecurityContextHolderFilter@23551fa1, org.springframework.security.web.header.HeaderWriterFilter@22128b73, org.springframework.web.filter.CorsFilter@7ca46aaf, org.springframework.security.web.authentication.logout.LogoutFilter@30386e95, org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter@130e2aef, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5a372288, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3f4b52fa, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@288be91b, org.springframework.security.web.access.ExceptionTranslationFilter@37736bf1, org.springframework.security.web.access.intercept.AuthorizationFilter@5319f982]
+2025-04-08 10:18:09 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:18:09 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/identity_service'
+2025-04-08 10:18:09 [main] INFO  c.e.i.IdentityServiceApplication - Started IdentityServiceApplication in 5.961 seconds (process running for 6.746)
+2025-04-08 10:18:17 [http-nio-8080-exec-4] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-04-08 10:18:17 [http-nio-8080-exec-4] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-04-08 10:18:17 [http-nio-8080-exec-4] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-04-08 10:20:50 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:20:50 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-04-08 10:20:50 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-04-08 10:21:00 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2025-04-08 10:21:00 [main] INFO  c.e.i.IdentityServiceApplication - Starting IdentityServiceApplication using Java 23.0.2 with PID 48520 (C:\Code\Java\identity_service\target\classes started by Duong in C:\Code\Java\identity_service)
+2025-04-08 10:21:00 [main] INFO  c.e.i.IdentityServiceApplication - The following 1 profile is active: "prod"
+2025-04-08 10:21:01 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-04-08 10:21:01 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 71 ms. Found 12 JPA repository interfaces.
+2025-04-08 10:21:01 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-04-08 10:21:01 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:21:01 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-04-08 10:21:01 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2025-04-08 10:21:02 [main] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring embedded WebApplicationContext
+2025-04-08 10:21:02 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1406 ms
+2025-04-08 10:21:02 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-04-08 10:21:02 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-04-08 10:21:02 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-04-08 10:21:02 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-04-08 10:21:02 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-04-08 10:21:02 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@36511772
+2025-04-08 10:21:02 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-04-08 10:21:03 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-04-08 10:21:04 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 10:21:04 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-04-08 10:21:05 [main] INFO  c.e.i.service.RoleMappingService - /users=ROLE_CREATE_BOOK
+2025-04-08 10:21:05 [main] INFO  c.e.i.service.RoleMappingService - /api/v1/library/book/delete=ROLE_DELETE_BOOK
+2025-04-08 10:21:05 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-04-08 10:21:05 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@21d131e7, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5c51a7eb, org.springframework.security.web.context.SecurityContextHolderFilter@4d9dd8cc, org.springframework.security.web.header.HeaderWriterFilter@7065ae93, org.springframework.web.filter.CorsFilter@53b42a0d, org.springframework.security.web.authentication.logout.LogoutFilter@f083345, org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter@edfe8d, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6ced9545, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3adb46b5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@3327337a, org.springframework.security.web.access.ExceptionTranslationFilter@7dc155b3, org.springframework.security.web.access.intercept.AuthorizationFilter@59f0f273]
+2025-04-08 10:21:05 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2025-04-08 10:21:06 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/identity_service'
+2025-04-08 10:21:06 [main] INFO  c.e.i.IdentityServiceApplication - Started IdentityServiceApplication in 6.0 seconds (process running for 7.092)
+2025-04-08 10:21:10 [http-nio-8080-exec-10] INFO  o.a.c.c.C.[.[.[/identity_service] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-04-08 10:21:10 [http-nio-8080-exec-10] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-04-08 10:21:10 [http-nio-8080-exec-10] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-04-08 11:47:49 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-04-08 11:47:49 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-04-08 11:47:49 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

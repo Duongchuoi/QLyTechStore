@@ -13,9 +13,8 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserUpdateRequest {
     String password;
-    String fullName;
+    String fullname;
     String email;
     String phone;
     LocalDate dob;
-    List<String> roles;
 }

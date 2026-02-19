@@ -1,12 +1,20 @@
 package com.example.identity_service.controller;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
+import com.example.identity_service.dto.request.BookRequest;
+import com.example.identity_service.entity.Book;
 import com.example.identity_service.entity.User;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PostAuthorize;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,18 +45,15 @@ public class UserController {
     }
 
     @GetMapping
-    ApiResponse<List<UserResponse>> getUsers() {
-        var authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        log.info("Username: {}", authentication.getName());
-        authentication.getAuthorities().forEach(grantedAuthority -> log.info(grantedAuthority.getAuthority()));
-
+    @PreAuthorize("hasRole('ADMIN')")
+    ApiResponse<List<UserResponse>> getUsers(HttpServletRequest httpServletRequest) {
         return ApiResponse.<List<UserResponse>>builder()
                 .Result(userService.getUsers())
                 .build();
     }
 
     @GetMapping("/{userId}")
+    @PostAuthorize("returnObject.username == authentication.name")
     ApiResponse<UserResponse> getUser(@PathVariable("userId") String userId) {
         return ApiResponse.<UserResponse>builder()
                 .Result(userService.getUser(userId))
@@ -70,6 +75,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{userId}")
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<String> deleteUser(@PathVariable String userId) {
         userService.deleteUser(userId);
         return ApiResponse.<String>builder().Result("User has been deleted").build();
@@ -83,6 +89,7 @@ public class UserController {
 
 
     @PostMapping("/{userId}/revoke-permission")
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<String> revokePermission(@PathVariable String userId, @RequestBody Map<String, String> requestBody) {
         String permissionName = requestBody.get("permissionName");
         userService.revokePermission(userId, permissionName);
@@ -92,6 +99,7 @@ public class UserController {
     }
 
     @PostMapping("/{userId}/restore-permission")
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<String> restorePermission(@PathVariable String userId, @RequestBody Map<String, String> requestBody) {
         String permissionName = requestBody.get("permissionName");
         userService.restorePermission(userId, permissionName);
@@ -100,4 +108,22 @@ public class UserController {
                 .build();
     }
 
+    @PostMapping(value = "/createad")
+    @PreAuthorize("hasRole('ADMIN')")
+    ApiResponse<User> saveAdUser(@ModelAttribute @Valid UserCreationRequest request) throws IOException {
+        return ApiResponse.<User>builder()
+                .Result(userService.saveAdUser(request))
+                .build();
+    }
+
+    @GetMapping("/export/excel")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<byte[]> exportUsersToExcel() {
+        byte[] excelData = userService.exportUsersToExcel();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=users.xlsx")
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(excelData);
+    }
 }

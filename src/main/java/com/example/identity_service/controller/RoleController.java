@@ -2,6 +2,7 @@ package com.example.identity_service.controller;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
 
@@ -25,6 +26,7 @@ public class RoleController {
     private final RestClient.Builder builder;
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<RoleResponse> create(@RequestBody RoleRequest request) {
         return ApiResponse.<RoleResponse>builder()
                 .Result(roleService.create(request))
@@ -32,13 +34,25 @@ public class RoleController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<List<RoleResponse>> getAll() {
         return ApiResponse.<List<RoleResponse>>builder()
                 .Result(roleService.getAll())
                 .build();
     }
 
+    @PutMapping("/{roleName}")
+    @PreAuthorize("hasRole('ADMIN')")
+    ApiResponse<RoleResponse> update(
+            @PathVariable("roleName") String roleName,
+            @RequestBody RoleRequest request) {
+        return ApiResponse.<RoleResponse>builder()
+                .Result(roleService.updateRole(roleName, request))
+                .build();
+    }
+
     @DeleteMapping("/{permission}")
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<Void> delete(@PathVariable("permission") String permission) {
         roleService.delete(permission);
         return ApiResponse.<Void>builder().build();

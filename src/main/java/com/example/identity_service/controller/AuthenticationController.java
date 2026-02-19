@@ -1,7 +1,11 @@
 package com.example.identity_service.controller;
 
 import java.text.ParseException;
+import java.util.Map;
+import java.util.Objects;
 
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.security.oauth2.server.resource.authentication.AbstractOAuth2TokenAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.identity_service.dto.request.*;
@@ -46,4 +50,5 @@ public class AuthenticationController {
         var result = authenticationService.refreshToken(request);
         return ApiResponse.<AuthenticationResponse>builder().Result(result).build();
     }
+
 }

@@ -19,6 +19,7 @@ import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {
+    @Mapping(target = "roles", ignore = true)
     User toUser(UserCreationRequest request);
 
     UserResponse toUserResponse(User user);
@@ -60,7 +61,7 @@ public interface UserMapper {
         return UserResponse.builder()
                 .id(user.getId())
                 .username(user.getUsername())
-                .fullName(user.getFullname())
+                .fullname(user.getFullname())
                 .email(user.getEmail())
                 .phone(user.getPhone())
                 .dob(user.getDob())

@@ -34,10 +34,9 @@ public class CartController {
     }
 
     @PostMapping
-    public ApiResponse<Cart> addToCart(@RequestBody @Valid String bookId) {
-        Cart cart = cartService.addToCart(bookId);
-        return ApiResponse.<Cart>builder()
-                .Result(cart)
+    public ApiResponse<CartResponse> addToCart(@RequestBody @Valid String bookId) {
+        return ApiResponse.<CartResponse>builder()
+                .Result(cartService.addToCart(bookId))
                 .build();
     }
 
@@ -50,16 +49,14 @@ public class CartController {
     }
 
     @PutMapping("/{bookId}")
-    public ApiResponse<Cart> updateCartQuantity(@PathVariable String bookId,
+    public ApiResponse<CartResponse> updateCartQuantity(@PathVariable String bookId,
                                                 @RequestBody Map<String, Integer> requestBody) {
         Integer quantity = requestBody.get("quantity");
         if (quantity == null) {
             throw new IllegalArgumentException("Missing 'quantity' in request body");
         }
-
-        Cart updatedCart = cartService.updateQuantity(bookId, quantity);
-        return ApiResponse.<Cart>builder()
-                .Result(updatedCart)
+        return ApiResponse.<CartResponse>builder()
+                .Result(cartService.updateQuantity(bookId, quantity))
                 .build();
     }
 }

@@ -14,12 +14,14 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 @Slf4j
@@ -40,16 +42,17 @@ public class BookController {
     }
 
     @PutMapping(value = "/{bookId}")
-    ApiResponse<Book> updateBook(@PathVariable("bookId") String bookId,
-                                 @ModelAttribute BookUpdateRequest request) throws IOException {
+    @PreAuthorize("hasRole('ADMIN')")
+    ApiResponse<BookResponse> updateBook(@PathVariable("bookId") String bookId,
+                                 @ModelAttribute BookRequest request) throws IOException {
         log.info("Update Book by id: {}", bookId);
-        Book updatedBook = bookService.updateBook(bookId, request);
-        return ApiResponse.<Book>builder()
-                .Result(updatedBook)
+        return ApiResponse.<BookResponse>builder()
+                .Result(bookService.updateBook(bookId, request))
                 .build();
     }
 
     @DeleteMapping("/{bookId}")
+    @PreAuthorize("hasRole('ADMIN')")
     ApiResponse<String> deleteBook(@PathVariable String bookId) {
         bookService.deleteBook(bookId);
         return ApiResponse.<String>builder()
@@ -58,20 +61,27 @@ public class BookController {
     }
 
     @PostMapping(value = "/save", consumes = "multipart/form-data")
-    ApiResponse<Book> addBook(@ModelAttribute @Valid BookRequest request) throws IOException {
-        Book savedBook = bookService.saveBook(request);
-        return ApiResponse.<Book>builder()
-                .Result(savedBook)
+    @PreAuthorize("hasRole('ADMIN')")
+    ApiResponse<BookResponse> addBook(@ModelAttribute @Valid BookRequest request) throws IOException {
+        return ApiResponse.<BookResponse>builder()
+                .Result(bookService.saveBook(request))
                 .build();
     }
 
     @GetMapping()
-    ApiResponse<List<Book>> getBooks(
+    ApiResponse<List<BookResponse>> getBooks(
             @RequestParam(required = false) String categoryName,
             @RequestParam(required = false) String search) {
-        List<Book> books = bookService.searchBooks(search, categoryName);
-        return ApiResponse.<List<Book>>builder()
-                .Result(books)
+        return ApiResponse.<List<BookResponse>>builder()
+                .Result(bookService.searchBooks(search, categoryName))
                 .build();
     }
+
+    @GetMapping("/book-count-by-category")
+    public ApiResponse<Map<String, Object>> getBookCountByCategory() {
+        return ApiResponse.<Map<String, Object>>builder()
+                .Result(bookService.getBookCountByCategory())
+                .build();
+    }
+
 }

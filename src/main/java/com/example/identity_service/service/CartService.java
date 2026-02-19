@@ -1,8 +1,6 @@
 package com.example.identity_service.service;
 
-import com.example.identity_service.dto.request.CartRequest;
 import com.example.identity_service.dto.response.CartResponse;
-import com.example.identity_service.dto.response.UserResponse;
 import com.example.identity_service.entity.Book;
 import com.example.identity_service.entity.Cart;
 import com.example.identity_service.entity.User;
@@ -21,7 +19,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -34,7 +31,7 @@ public class CartService {
     CartMapper cartMapper;
     private final BookRepository bookRepository;
 
-    public Cart updateQuantity(String cartId, int quantity) {
+    public CartResponse updateQuantity(String cartId, int quantity) {
         Cart cart = cartRepository.findById(cartId)
                 .orElseThrow(() -> new AppException(ErrorCode.CART_NOT_FOUND));
 
@@ -44,13 +41,14 @@ public class CartService {
         }
 
         cart.setQuantity(quantity);
-        return cartRepository.save(cart);
+        cart = cartRepository.save(cart);
+        return cartMapper.toCartResponse(cart);
     }
 
     public List<CartResponse> getCartItems() {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
 
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByUsernameWithRoles(username)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 
         List<Cart> carts = cartRepository.findAll().stream()
@@ -68,11 +66,11 @@ public class CartService {
                 .collect(Collectors.toList());
     }
 
-    public Cart addToCart(String bookId) {
+    public CartResponse addToCart(String bookId) {
         log.info("request: {}", bookId);
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
 
-        User user = userRepository.findByUsername(username)
+        User user = userRepository.findByUsernameWithRoles(username)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 
         List<Cart> userCarts = cartRepository.findAll();
@@ -83,7 +81,7 @@ public class CartService {
             throw new AppException(ErrorCode.BOOK_ALREADY_IN_CART);
         }
 
-        Book book = bookRepository.findById(bookId)
+        Book book = bookRepository.findByIdWithJoin(bookId)
                 .orElseThrow(() -> new AppException(ErrorCode.BOOK_NOT_FOUND));
 
         Cart cart = new Cart();
@@ -93,7 +91,8 @@ public class CartService {
         log.info("add to cart: {}", cart);
 
         try {
-            return cartRepository.save(cart);
+            cart = cartRepository.save(cart);
+            return cartMapper.toCartResponse(cart);
         } catch (DataIntegrityViolationException e) {
             throw new AppException(ErrorCode.CART_ITEM_EXISTED);
         }

@@ -3,8 +3,10 @@ package com.example.identity_service.service;
 import java.util.HashSet;
 import java.util.List;
 
+import com.example.identity_service.entity.Role;
 import com.example.identity_service.exception.AppException;
 import com.example.identity_service.exception.ErrorCode;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import com.example.identity_service.dto.request.RoleRequest;
@@ -27,7 +29,11 @@ public class RoleService {
     PermissionRepository permissionRepository;
     RoleMapper roleMapper;
 
+
     public RoleResponse create(RoleRequest request) {
+        if (roleRepository.existsById(request.getName())) {
+            throw new AppException(ErrorCode.ROLE_ALREADY_EXISTS);
+        }
         try {
             var role = roleMapper.toRole(request);
 
@@ -44,9 +50,10 @@ public class RoleService {
         }
     }
 
+
     public List<RoleResponse> getAll() {
         try {
-            return roleRepository.findAll().stream()
+            return roleRepository.findAllWithPermissions().stream()
                     .map(roleMapper::toRoleResponse)
                     .toList();
         } catch (Exception e) {
@@ -54,11 +61,35 @@ public class RoleService {
         }
     }
 
-    public void delete(String roleId) {
+
+    public RoleResponse updateRole(String roleName, RoleRequest request) {
         try {
-            roleRepository.deleteById(roleId);
+            // Kiểm tra role có tồn tại không
+            var role = roleRepository.findByIdWithPermissions(roleName)
+                    .orElseThrow(() -> new AppException(ErrorCode.ROLE_NOT_FOUND));
+
+            // Cập nhật thông tin role
+            role.setDescription(request.getDescription());
+
+            // Cập nhật permissions nếu có trong request
+            if (request.getPermissions() != null && !request.getPermissions().isEmpty()) {
+                var permissions = permissionRepository.findAllById(request.getPermissions());
+                role.setPermissions(new HashSet<>(permissions));
+            }
+
+            // Lưu lại role đã cập nhật
+            role = roleRepository.save(role);
+            return roleMapper.toRoleResponse(role);
         } catch (Exception e) {
-            throw new AppException(ErrorCode.ROLE_NOT_FOUND);
+            throw new AppException(ErrorCode.ROLE_UPDATE_FAILED);
         }
+    }
+
+
+    public void delete(String roleId) {
+        Role role = roleRepository.findByIdWithPermissions(roleId)
+                .orElseThrow(() -> new AppException(ErrorCode.ROLE_NOT_FOUND));
+        role.setDeleted(true);
+        roleRepository.save(role);
     }
 }
